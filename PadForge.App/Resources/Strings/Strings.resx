@@ -2226,6 +2226,8 @@ A copy of the previous version is in this folder: {1}</value></data>
   <data name="Profiles_Title" xml:space="preserve"><value>Profiles</value></data>
   <data name="Profiles_Management" xml:space="preserve"><value>Profile Management</value></data>
   <data name="Profiles_Description" xml:space="preserve"><value>Create per-application controller profiles that auto-switch based on the active game.</value></data>
+  <data name="Profiles_NativeDefault" xml:space="preserve"><value>Use native controllers in Default</value></data>
+  <data name="Profiles_NativeDefaultHint" xml:space="preserve"><value>Default releases hidden devices and turns off virtual controllers. Named profiles restore their configured outputs and device hiding.</value></data>
   <data name="Profiles_AutoSwitch" xml:space="preserve"><value>Auto-Switch Profiles Based on Foreground Application</value></data>
   <data name="Profiles_ExternalControl" xml:space="preserve"><value>Allow External Control by Launchers and Scripts</value></data>
   <data name="Profiles_ExternalControlTooltip" xml:space="preserve"><value>Serves a local named pipe, PadForge.Control, so Playnite, LaunchBox, or a script can activate and deactivate profiles. A profile activated this way stays active until the script releases it or you switch profiles yourself. Local machine only.</value></data>

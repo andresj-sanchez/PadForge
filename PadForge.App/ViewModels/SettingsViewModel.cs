@@ -1736,6 +1736,13 @@ namespace PadForge.ViewModels
 
         private bool _enableAutoProfileSwitching;
 
+        private bool _nativeDefault;
+        public bool NativeDefault
+        {
+            get => _nativeDefault;
+            set => SetProperty(ref _nativeDefault, value);
+        }
+
         /// <summary>Whether auto-profile switching is enabled.</summary>
         public bool EnableAutoProfileSwitching
         {

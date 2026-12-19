@@ -1532,7 +1532,7 @@ namespace PadForge.Common.Input
                 // Slot deleted or disabled by user — destroy immediately.
                 // The grace period only applies to transient device disconnects
                 // (slot still created + enabled, but physical device offline).
-                if (vc != null && (!SettingsManager.SlotCreated[padIndex] || !SettingsManager.SlotEnabled[padIndex]))
+                if (vc != null && (!SettingsManager.SlotCreated[padIndex] || !SettingsManager.IsSlotOutputEnabled(padIndex)))
                 {
                     bool wasHmHere = vc is HMaestroVirtualController;
                     DestroyVirtualController(padIndex,
@@ -1566,7 +1566,7 @@ namespace PadForge.Common.Input
                 // born at this index.
                 if (vc == null
                     && (!SettingsManager.SlotCreated[padIndex]
-                        || !SettingsManager.SlotEnabled[padIndex]))
+                        || !SettingsManager.IsSlotOutputEnabled(padIndex)))
                 {
                     _slotInitializing[padIndex] = false;
                     _createFailed[padIndex] = false;
@@ -1624,7 +1624,7 @@ namespace PadForge.Common.Input
                 }
                 else if (vc != null
                          && (!HasAnyDeviceMapped(padIndex)
-                             || !SettingsManager.SlotEnabled[padIndex]))
+                             || !SettingsManager.IsSlotOutputEnabled(padIndex)))
                 {
                     // Two deliberate user-driven non-active transitions:
                     //  - All mapped devices explicitly unassigned (user
@@ -1848,7 +1848,7 @@ namespace PadForge.Common.Input
                   .Append(" connectPend=").Append(anyConnectPending ? '1' : '0');
                 for (int i = 0; i < MaxPads; i++)
                 {
-                    if (!SettingsManager.SlotCreated[i] || !SettingsManager.SlotEnabled[i]) continue;
+                    if (!SettingsManager.SlotCreated[i] || !SettingsManager.IsSlotOutputEnabled(i)) continue;
                     if (_virtualControllers[i] != null) continue;
                     hb.Append(" | s").Append(i)
                       .Append(" type=").Append(SlotControllerTypes[i])
@@ -1889,7 +1889,7 @@ namespace PadForge.Common.Input
                         // disabled MIDI or KBM slot passed the counter test
                         // for one tick after ~49.7 days of uptime.
                         if (!SettingsManager.SlotCreated[padIndex]
-                            || !SettingsManager.SlotEnabled[padIndex])
+                            || !SettingsManager.IsSlotOutputEnabled(padIndex))
                             continue;
 
                         // All HIDMaestro-backed slots (Xbox / PlayStation / Extended)
@@ -1971,7 +1971,7 @@ namespace PadForge.Common.Input
                                 if (pi < 0 || pi >= MaxPads) continue;
                                 if (_virtualControllers[pi] != null) continue;
                                 if (!SettingsManager.SlotCreated[pi]) continue;
-                                if (!SettingsManager.SlotEnabled[pi]) continue;
+                                if (!SettingsManager.IsSlotOutputEnabled(pi)) continue;
                                 if (_createFailed[pi]) continue;
                                 if (!IsSlotActive(pi)) continue;
                                 higherStillNeeds = true;
@@ -2151,7 +2151,7 @@ namespace PadForge.Common.Input
                                         // irrelevant.
                                         bool stillEligible =
                                             SettingsManager.SlotCreated[capturedIndex]
-                                            && SettingsManager.SlotEnabled[capturedIndex]
+                                            && SettingsManager.IsSlotOutputEnabled(capturedIndex)
                                             && SlotControllerTypes[capturedIndex] == capturedType
                                             && IsSlotActive(capturedIndex, new Engine.Data.UserSetting[64]);
                                         if (stillEligible)
@@ -2725,7 +2725,7 @@ namespace PadForge.Common.Input
         private bool IsSlotActive(int padIndex, Engine.Data.UserSetting[] buffer)
         {
             // Slot must be explicitly created AND enabled.
-            if (!SettingsManager.SlotCreated[padIndex] || !SettingsManager.SlotEnabled[padIndex])
+            if (!SettingsManager.SlotCreated[padIndex] || !SettingsManager.IsSlotOutputEnabled(padIndex))
                 return false;
 
             var settings = SettingsManager.UserSettings;
@@ -3081,7 +3081,7 @@ namespace PadForge.Common.Input
             for (int i = 0; i < MaxPads; i++)
             {
                 if (i == padIndex || SlotControllerTypes[i] != VirtualControllerType.Midi) continue;
-                if (!SettingsManager.SlotCreated[i] || !SettingsManager.SlotEnabled[i]) continue;
+                if (!SettingsManager.SlotCreated[i] || !SettingsManager.IsSlotOutputEnabled(i)) continue;
                 if (string.Equals(MidiOutputPortOf(i), port, StringComparison.Ordinal)) return i;
             }
             return -1;
@@ -3585,7 +3585,7 @@ namespace PadForge.Common.Input
             {
                 var vc = _virtualControllers[i];
                 if (vc == null) continue;
-                if (!SettingsManager.SlotCreated[i] || !SettingsManager.SlotEnabled[i]) return true;
+                if (!SettingsManager.SlotCreated[i] || !SettingsManager.IsSlotOutputEnabled(i)) return true;
                 if (!IsSlotActive(i) && !HasAnyDeviceMapped(i)) return true;
                 if (vc.Type != SlotControllerTypes[i]) return true;
                 if (vc is HMaestroVirtualController hm)
@@ -3900,7 +3900,7 @@ namespace PadForge.Common.Input
             {
                 if (_virtualControllers[i] == null
                     && SettingsManager.SlotCreated[i]
-                    && SettingsManager.SlotEnabled[i]
+                    && SettingsManager.IsSlotOutputEnabled(i)
                     && !_createFailed[i])
                 {
                     anyCandidate = true;
@@ -3920,7 +3920,7 @@ namespace PadForge.Common.Input
                     if (padIndex < 0 || padIndex >= MaxPads) continue;
                     if (_virtualControllers[padIndex] != null) continue;
                     if (!SettingsManager.SlotCreated[padIndex]) continue;
-                    if (!SettingsManager.SlotEnabled[padIndex]) continue;
+                    if (!SettingsManager.IsSlotOutputEnabled(padIndex)) continue;
                     if (_createFailed[padIndex]) continue;
                     if (!IsSlotActive(padIndex)) continue;
                     lowestNeedsCreatePos = pos;

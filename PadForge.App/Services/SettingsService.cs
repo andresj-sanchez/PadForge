@@ -2451,6 +2451,7 @@ namespace PadForge.Services
             PadForge.Common.Input.InputManager.ApplyUsioLayout(vm.UsioLayout, reopen: false);
             vm.SetLanguageFromCode(appSettings.Language);
             vm.EnableAutoProfileSwitching = appSettings.EnableAutoProfileSwitching;
+            vm.NativeDefault = appSettings.NativeDefault;
             SettingsManager.EnableAutoProfileSwitching = appSettings.EnableAutoProfileSwitching;
             vm.EnableExternalControl = appSettings.EnableExternalControl;
             SettingsManager.EnableExternalControl = appSettings.EnableExternalControl;
@@ -4988,6 +4989,7 @@ namespace PadForge.Services
                 ThemeIndex = vm.SelectedThemeIndex,
                 Language = vm.LanguageCode,
                 EnableAutoProfileSwitching = vm.EnableAutoProfileSwitching,
+                NativeDefault = vm.NativeDefault,
                 EnableExternalControl = vm.EnableExternalControl,
                 EnableCommunityConfigLookup = vm.EnableCommunityConfigLookup,
                 ShowLegacyWorkshopConfigs = vm.ShowLegacyWorkshopConfigs,
@@ -6855,6 +6857,9 @@ namespace PadForge.Services
 
         [XmlElement]
         public bool EnableAutoProfileSwitching { get; set; }
+
+        [XmlElement]
+        public bool NativeDefault { get; set; }
 
         /// <summary>Opt-in for the external-control named pipe (#366): a
         /// launcher or script can activate and deactivate profiles from

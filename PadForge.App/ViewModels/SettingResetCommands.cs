@@ -47,6 +47,7 @@ namespace PadForge.ViewModels
             nameof(ShowLegacyWorkshopConfigs) or
             nameof(DiagnosticsLoggingEnabled) or
             nameof(EnableAutoProfileSwitching) or
+            nameof(NativeDefault) or
             nameof(EnableExternalControl) or
             nameof(IdentityProtectionModeIndex);
 
@@ -216,6 +217,9 @@ namespace PadForge.ViewModels
                     DiagnosticsLoggingEnabled = false;
                     break;
                 }
+                case nameof(NativeDefault):
+                    NativeDefault = false;
+                    break;
                 case nameof(EnableAutoProfileSwitching):
                 {
                     EnableAutoProfileSwitching = false;

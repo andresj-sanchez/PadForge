@@ -893,6 +893,9 @@ namespace PadForge.Services
             _inputManager = new InputManager();
             _inputManager.RemoteMidiInputDemand = HasFreshRemoteMidiDemand;
             _inputManagerStatic = _inputManager;
+            // Publish before the first poll. Engine startup applies hiding below.
+            SettingsManager.NativeDefaultActive = UseNativeDefault(
+                _mainVm.Settings.NativeDefault, SettingsManager.ActiveProfileId);
             ApplyEffectivePollingRate();
             _inputManager.HmInactivityTimeoutSeconds = _mainVm.Settings.HmInactivityDestroyTimeoutSeconds;
 
@@ -10728,6 +10731,17 @@ namespace PadForge.Services
             }
         }
 
+        internal static bool UseNativeDefault(bool enabled, string activeProfileId)
+            => enabled && string.IsNullOrEmpty(activeProfileId);
+
+        private void RefreshNativeDefault()
+        {
+            bool native = UseNativeDefault(_mainVm.Settings.NativeDefault, SettingsManager.ActiveProfileId);
+            if (SettingsManager.NativeDefaultActive == native) return;
+            SettingsManager.NativeDefaultActive = native;
+            ApplyAutomaticDeviceHiding();
+        }
+
         /// <summary>
         /// Propagates settings changes to the engine at runtime.
         /// </summary>
@@ -10739,6 +10753,10 @@ namespace PadForge.Services
                 // profile's override outranks the global knob until that
                 // profile deactivates.
                 ApplyEffectivePollingRate();
+            }
+            else if (e.PropertyName == nameof(SettingsViewModel.NativeDefault))
+            {
+                RefreshNativeDefault();
             }
             else if (e.PropertyName == nameof(SettingsViewModel.EnableExternalControl))
             {
@@ -14608,7 +14626,9 @@ namespace PadForge.Services
                     }
                 }
                 _hidHideInverseOn = inverse;
-                bool standDown = inverse || _hidHideRefusedPadForge;
+                // Reconcile an empty desired set through the normal managed-device
+                // diff. This also covers reconnects while Default is active.
+                bool standDown = inverse || _hidHideRefusedPadForge || SettingsManager.NativeDefaultActive;
                 PrepareTabletVisibilityChanges(snapshot, standDown);
 
                 // Collect all desired blacklist IDs first, then sync atomically
@@ -15072,7 +15092,7 @@ namespace PadForge.Services
 
             foreach (var ud in snapshot)
             {
-                if (!ud.ConsumeInputEnabled) continue;
+                if (SettingsManager.NativeDefaultActive || !ud.ConsumeInputEnabled) continue;
                 if (!HasAnySlotAssignment(ud.InstanceGuid)) continue;
 
                 // Collect all mapped virtual key codes / mouse buttons from this device's mappings.
@@ -20265,6 +20285,8 @@ namespace PadForge.Services
         /// foreground-monitor lane doing the same switch did not.</para></summary>
         private void ResetRuntimeStateForProfileSwitch()
         {
+            RefreshNativeDefault();
+
             // Polling rate follows the profile (#365): resolved here because
             // every switch lane (manual load, foreground auto-switch, revert,
             // delete-active) funnels through this reset.

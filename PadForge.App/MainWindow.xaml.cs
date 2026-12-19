@@ -642,6 +642,7 @@ namespace PadForge
                      or nameof(SettingsViewModel.NovintFalconEnabled)
                      or nameof(SettingsViewModel.Use2DControllerView)
                      or nameof(SettingsViewModel.EnableAutoProfileSwitching)
+                     or nameof(SettingsViewModel.NativeDefault)
                      or nameof(SettingsViewModel.EnableCommunityConfigLookup)
                      or nameof(SettingsViewModel.ShowLegacyWorkshopConfigs)
                      or nameof(SettingsViewModel.EnableExternalControl))

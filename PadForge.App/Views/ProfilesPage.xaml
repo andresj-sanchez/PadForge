@@ -78,6 +78,17 @@
                         <reset:SettingResetButton Command="{Binding ResetSettingCommand}" CommandParameter="EnableAutoProfileSwitching" SettingLabel="{Binding Profiles_AutoSwitch, Source={x:Static strings:Strings.Instance}}" AutomationProperties.AutomationId="Reset_SettingsViewModel_EnableAutoProfileSwitching_75"/>
                     </StackPanel>
 
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                        <CheckBox VerticalAlignment="Center" Content="{Binding Profiles_NativeDefault, Source={x:Static strings:Strings.Instance}}"
+                                  Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                                  IsChecked="{Binding NativeDefault}"/>
+                        <reset:SettingResetButton Command="{Binding ResetSettingCommand}" CommandParameter="NativeDefault"
+                                  SettingLabel="{Binding Profiles_NativeDefault, Source={x:Static strings:Strings.Instance}}"
+                                  AutomationProperties.AutomationId="Reset_SettingsViewModel_NativeDefault"/>
+                    </StackPanel>
+                    <TextBlock Text="{Binding Profiles_NativeDefaultHint, Source={x:Static strings:Strings.Instance}}"
+                               TextWrapping="Wrap" Style="{StaticResource CardDescription}" Margin="0,0,0,12"/>
+
                     <!-- Live foreground readout (#175 item 8): what the
                          monitor currently sees, fed at 1 s from the UI
                          timer. Rendered only while auto-switching is on

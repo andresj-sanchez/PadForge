@@ -40,6 +40,13 @@ namespace PadForge.Common.Input
         /// <summary>The ID of the currently active profile, or null for the default (root) profile.</summary>
         public static string ActiveProfileId { get; set; }
 
+        // Published after the incoming profile has installed its slot layout.
+        // Never persist the override into SlotEnabled or a profile snapshot.
+        internal static volatile bool NativeDefaultActive;
+
+        internal static bool IsSlotOutputEnabled(int slot)
+            => !NativeDefaultActive && SlotEnabled[slot];
+
         /// <summary>
         /// Snapshot of the default profile's state captured during settings load,
         /// before the active named profile's topology is applied. Used by
